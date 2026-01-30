@@ -19,7 +19,7 @@ export const Projects = () => {
       className="min-h-screen flex items-center justify-center p-4 lg:p-8"
     >
       <motion.div
-        className="w-full max-w-7xl p-6 lg:p-8"
+        className="w-full max-w-6xl p-6 lg:p-8"
         initial={{ opacity: 0, x: 100 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ margin: "0px", once: true }}

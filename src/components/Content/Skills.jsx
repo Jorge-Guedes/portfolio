@@ -103,7 +103,7 @@ export const Skills = () => {
   return (
     <div id="skills" className="min-h-screen flex flex-col items-center justify-center p-4 lg:p-8">
       <motion.div
-        className="w-full max-w-6xl"
+        className="w-full max-w-4xl"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
