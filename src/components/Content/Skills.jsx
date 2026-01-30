@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 import {
   SiReact,
   SiVuedotjs,
@@ -59,40 +57,35 @@ const skillColors = {
   Docker: "#2496ED",
 };
 
-const SkillBar = ({ skill, index }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+const SkillBadge = ({ skill, index }) => {
   const IconComponent = skillIcons[skill.name];
   const skillColor = skillColors[skill.name] || "#22c55e";
 
   return (
-    <div ref={ref} className="mb-4">
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-3">
-          {IconComponent && (
-            <IconComponent className="text-xl" style={{ color: skillColor }} />
-          )}
-          <span className="text-gray-300 font-medium">{skill.name}</span>
-        </div>
-      </div>
-      <div className="w-full bg-gray-700 rounded-full h-3">
-        <motion.div
-          className="h-3 rounded-full"
-          style={{
-            backgroundColor: skillColor,
-            background: `linear-gradient(to right, ${skillColor}, ${skillColor})`,
-          }}
-          initial={{ width: 0 }}
-          animate={isInView ? { width: `${skill.percentage}%` } : { width: 0 }}
-          transition={{
-            duration: 1.5,
-            delay: index * 0.1,
-            type: "spring",
-            stiffness: 50,
-          }}
+    <motion.div
+      className="flex flex-col items-center justify-center p-4 bg-gray-800/60 rounded-xl border border-gray-700/50 hover:border-gray-500/50 transition-all group"
+      initial={{ opacity: 0, scale: 0.5 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      whileHover={{ y: -5, backgroundColor: "rgba(31, 41, 55, 0.8)" }}
+      viewport={{ once: true }}
+      transition={{ 
+        duration: 0.4, 
+        delay: index * 0.05,
+        type: "spring",
+        stiffness: 260,
+        damping: 20 
+      }}
+    >
+      {IconComponent && (
+        <IconComponent 
+          className="text-4xl mb-3 transition-transform group-hover:rotate-12" 
+          style={{ color: skillColor }} 
         />
-      </div>
-    </div>
+      )}
+      <span className="text-gray-300 font-medium text-xs sm:text-sm text-center">
+        {skill.name}
+      </span>
+    </motion.div>
   );
 };
 
@@ -101,47 +94,42 @@ export const Skills = () => {
 
   if (loading || !skillsData) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center text-white">
         Loading...
       </div>
     );
   }
 
   return (
-    <div
-      id="skills"
-      className="min-h-screen flex items-center justify-center p-4 lg:p-8"
-    >
+    <div id="skills" className="min-h-screen flex flex-col items-center justify-center p-4 lg:p-8">
       <motion.div
-        className="w-full max-w-4xl p-6 lg:p-8"
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ margin: "0px", once: true }}
-        transition={{ duration: 0.8, type: "spring" }}
+        className="w-full max-w-6xl"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1 }}
       >
-        <h2 className="text-2xl lg:text-3xl font-bold text-white text-center mb-12">
+        <h2 className="text-2xl lg:text-3xl font-bold text-white text-center mb-8">
           {skillsData.title}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillsData.categories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.name}
-              className="bg-gray-800/40 p-6 rounded-xl border border-gray-600/40"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: categoryIndex * 0.2 }}
-            >
-              <h3 className="text-xl font-bold text-white mb-6 text-center border-b border-gray-600 pb-3">
+        <div className="space-y-16">
+          {skillsData.categories.map((category) => (
+            <div key={category.name} className="w-full">
+              <h3 className="text-gray-400 text-sm uppercase tracking-[0.3em] mb-8 border-l-2 border-blue-500 pl-4 ml-2">
                 {category.name}
               </h3>
-              <div>
+              
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 {category.skills.map((skill, skillIndex) => (
-                  <SkillBar key={skill.name} skill={skill} index={skillIndex} />
+                  <SkillBadge 
+                    key={skill.name} 
+                    skill={skill} 
+                    index={skillIndex} 
+                  />
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </motion.div>

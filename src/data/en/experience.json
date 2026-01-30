@@ -6,7 +6,7 @@
       "title": "SOFTWARE DEVELOPER",
       "company": "CTSI, Canarias Tecnológica y Sistemas de Información",
       "site": "https://ctsi.es/",
-      "favicon": "https://www.google.com/s2/favicons?domain=ctsi.es&sz=32",
+      "favicon": "/assets/favicons/ctsi-icon.png",
       "period": "August 2024 - June 2025",
       "points": [
         "Developed automation scripts for data extraction and processing, reducing manual errors and improving workflow efficiency.",
